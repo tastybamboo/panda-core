@@ -26,7 +26,13 @@ Gem::Specification.new do |spec|
     "VERSION"
   ]
 
-  spec.add_dependency "image_processing", "~> 1.2"
+  # 1.x carries two critical code-execution advisories. 2.x moved its
+  # processor backends out of the gem, and AttachAvatarService supports both,
+  # with :vips the default — so they are declared here rather than left for the
+  # host to discover as a silent "optimization failed, using original".
+  spec.add_dependency "image_processing", "~> 2.0"
+  spec.add_dependency "mini_magick", ">= 4.9.5", "< 7"
+  spec.add_dependency "ruby-vips", ">= 2.0.17", "< 3"
   spec.add_dependency "importmap-rails"
   spec.add_dependency "omniauth"
   spec.add_dependency "omniauth-rails_csrf_protection"
